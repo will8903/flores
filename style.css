@@ -1,0 +1,176 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url('imagenes/fondo1.jpeg') no-repeat center center;
+  background-size: cover;
+  height: 100vh;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Header con imágenes */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.header-top img{
+    border-radius: 50px;
+}
+.header-top .logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+.dedicatoria {
+  font-size: 1.2rem;
+  margin-top: 40px;
+  font-weight: bold;
+  color: #FFD700;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+.dedicatoria.active {
+  opacity: 1;
+}
+
+/* Caja de mensaje */
+.overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  max-width: 90%;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.15);  /* Transparencia */
+  backdrop-filter: blur(10px);             /* Efecto vidrio */
+  -webkit-backdrop-filter: blur(10px);     /* Safari */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+  color: #FFD700;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  z-index: 10;
+}
+/* Brillo sutil */
+.overlay::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  transform: rotate(25deg);
+  animation: shine 6s infinite linear;
+  pointer-events: none;
+}
+
+/* Corazoncitos brillantes */
+/* Contenedor de corazones */
+.hearts {
+  position: absolute;
+  inset: 0;
+  overflow: visible; /* permite salir de la caja */
+  pointer-events: none;
+}
+
+/* Corazoncito */
+.heart {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  opacity: 0.9;
+  filter: blur(2px);
+  clip-path: path("M24 4C19-4 4-2 4 12c0 9 10 16 20 24 10-8 20-15 20-24 0-14-15-16-20-8z");
+  animation: floatOut var(--dur, 8s) ease-in-out forwards;
+}
+
+/* Colores brillantes */
+.heart.rojo {
+  background: radial-gradient(circle, rgba(255,0,0,0.9) 0%, rgba(255,0,0,0.2) 70%);
+}
+.heart.rosado {
+  background: radial-gradient(circle, rgba(255,105,180,0.9) 0%, rgba(255,105,180,0.2) 70%);
+}
+.heart.dorado {
+  background: radial-gradient(circle, rgba(255,215,0,0.9) 0%, rgba(255,215,0,0.2) 70%);
+}
+
+/* Movimiento de corazones */
+@keyframes floatOut {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; }
+  50%  { transform: translate(-40px, -60px) scale(1.3); opacity: 0.8; }
+  100% { transform: translate(80px, -200px) scale(1); opacity: 0; }
+}
+
+.overlay.active { opacity: 1; }
+
+.message h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.message p  { margin: 0; font-size: .95rem; line-height: 1.4; }
+
+/* Flores */
+.flower {
+  position: fixed;
+  top: -60px;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+  opacity: 0.9;
+  animation: fall var(--fallDuration, 5s) linear forwards;
+}
+.flower svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: spin var(--spinDuration, 3s) linear infinite;
+}
+
+/* Animación de caída */
+@keyframes fall {
+  0%   { transform: translateY(-60px); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Movimiento del brillo */
+@keyframes shine {
+  0%   { transform: translateX(-100%) rotate(25deg); }
+  100% { transform: translateX(100%) rotate(25deg); }
+}
+
+
+/* 📱 Adaptación para pantallas pequeñas */
+@media (max-width: 600px) {
+  .body{
+    background-size: contain;
+    background-color: #fff9c4; /* Color de relleno suave para bordes vacíos */
+    background-repeat: no-repeat;
+    background-position: center;
+    }
+
+  .mensaje {
+    padding: 20px;
+    max-width: 90%;
+  }
+
+  .mensaje h1 {
+    font-size: 1.6em;
+  }
+
+  .mensaje p {
+    font-size: 1em;
+  }
+}
